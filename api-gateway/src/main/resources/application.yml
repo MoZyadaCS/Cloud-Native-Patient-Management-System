@@ -1,0 +1,34 @@
+server:
+  port: 8084
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id : auth-service-route
+          uri: http://auth-service:8085
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - RewritePath=/api/auth,/api/v1/auth
+        - id: patient-service-route
+          uri: http://patient-service:8080
+          predicates:
+            - Path=/api/patients/**
+          filters:
+            - RewritePath=/api/patients,/api/v1/patients
+            - JwtValidation
+
+        - id: api-docs-patient-route
+          uri: http://patient-service:8080
+          predicates:
+            - Path=/api-docs/patients
+          filters:
+            - RewritePath=/api-docs/patients,/v3/api-docs
+
+        - id: api-docs-auth-route
+          uri: http://auth-service:8085
+          predicates:
+            - Path=/api-docs/auth
+          filters:
+            - RewritePath=/api-docs/auth,/v3/api-docs

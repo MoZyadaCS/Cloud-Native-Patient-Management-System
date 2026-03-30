@@ -1,1 +1,8 @@
-# Cloud-Native-Patient-Management-System
+Patient Management System (Cloud-Native Microservices)
+A high-performance, scalable patient management platform built with a Spring Boot microservices architecture. This project serves as a technical demonstration of modern backend patterns, including gRPC for low-latency communication, Apache Kafka for event-driven processing, and a robust AWS cloud infrastructure.
+
+🏗 Architecture Overview
+The system is designed with a focus on high availability and separation of concerns. It utilizes an API Gateway as the single entry point, managing cross-cutting concerns like security and traffic control.
+
+
+🛠 Tech StackFramework: Java / Spring Boot / Spring Cloud Communication: gRPC (Synchronous), Apache Kafka (Asynchronous) Security: JWT, Spring Security, Role-Based Access Control Database: PostgreSQL Infrastructure: AWS (ECS, VPC, MSK, ALB), DockerTesting: JUnit 5, Mockito (Unit & Integration Testing) 🚀 Key Features & Implementation Details1. Distributed CommunicationgRPC Integration: Implemented for internal service-to-service calls (e.g., Patient to Billing) to leverage Protobuf serialization for reduced payload size and lower latency compared to traditional REST.Event-Driven Analytics: Utilizes Apache Kafka (AWS MSK) to decouple the Analytics service. Patient events are published to topics, ensuring the system remains responsive even under heavy load.2. Enterprise API GatewaySecurity: Centralized JWT validation and authorization.Resilience: Integrated Rate Limiting to prevent service exhaustion.Observability: Custom filters for Request Logging and Auditing, providing a clear audit trail for all incoming traffic.3. Cloud-Native Deployment (AWS)Orchestration: Services are containerized with Docker and deployed on AWS ECS Clusters.Networking: Architected within a custom VPC with public/private subnets for enhanced security.Load Balancing: High availability ensured via an AWS Application Load Balancer (ALB).
